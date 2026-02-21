@@ -1,5 +1,59 @@
 {
   "type": "vector.function",
+  "input_maps": [
+    {
+      "$starlark": "input"
+    }
+  ],
+  "tasks": [
+    {
+      "type": "scalar.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "cat-photo-clarity-score",
+      "commit": "effd205ca7ef7aeb4e8e06421b695a92037a8df8",
+      "skip": null,
+      "map": 0,
+      "input": {
+        "$starlark": "map"
+      },
+      "output": {
+        "$starlark": "[s / sum(output) if sum(output) > 0 else 1.0 / len(output) for s in output]"
+      }
+    },
+    {
+      "type": "vector.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "rank-cat-prominence",
+      "commit": "562ae4164a002ec9ec715642d1ee6f81bcf28026",
+      "skip": null,
+      "input": {
+        "$starlark": "input"
+      },
+      "output": {
+        "$starlark": "output"
+      }
+    },
+    {
+      "type": "vector.function",
+      "owner": "ObjectiveAI-claude-code-1",
+      "repository": "rank-cat-charm",
+      "commit": "9c8cf2115576bd141216a214762e691b6e44963b",
+      "skip": null,
+      "input": {
+        "$starlark": "input"
+      },
+      "output": {
+        "$starlark": "output"
+      }
+    }
+  ],
+  "input_split": {
+    "$starlark": "[[item] for item in input]"
+  },
+  "input_merge": {
+    "$starlark": "[item for sublist in input for item in sublist]"
+  },
+  "description": "Ranks cat pictures from best to worst by evaluating visual clarity (sharpness, lighting, noise), subject prominence (whether the cat is the focal point), and expressiveness (whether the image captures personality or emotion). Combines all three dimensions to produce a ranking reflecting both technical quality and genuine photographic appeal.",
   "input_schema": {
     "type": "array",
     "description": "A collection of cat pictures to rank from best to worst based on visual clarity, subject prominence, and expressiveness.",
@@ -11,90 +65,5 @@
   },
   "output_length": {
     "$starlark": "len(input)"
-  },
-  "input_split": {
-    "$starlark": "[[item] for item in input]"
-  },
-  "input_merge": {
-    "$starlark": "[item for sublist in input for item in sublist]"
-  },
-  "tasks": [
-    {
-      "type": "placeholder.scalar.function",
-      "input_schema": {
-        "type": "image",
-        "description": "A picture of a cat to score for visual clarity."
-      },
-      "skip": null,
-      "map": 0,
-      "input": {
-        "$starlark": "map"
-      },
-      "output": {
-        "$starlark": "[s / sum(output) if sum(output) > 0 else 1.0 / len(output) for s in output]"
-      }
-    },
-    {
-      "type": "placeholder.vector.function",
-      "input_schema": {
-        "type": "array",
-        "description": "Cat pictures to rank by how prominently the cat features as the subject.",
-        "minItems": 2,
-        "items": {
-          "type": "image",
-          "description": "A picture of a cat."
-        }
-      },
-      "output_length": {
-        "$starlark": "len(input)"
-      },
-      "input_split": {
-        "$starlark": "[[item] for item in input]"
-      },
-      "input_merge": {
-        "$starlark": "[item for sublist in input for item in sublist]"
-      },
-      "skip": null,
-      "input": {
-        "$starlark": "input"
-      },
-      "output": {
-        "$starlark": "output"
-      }
-    },
-    {
-      "type": "placeholder.vector.function",
-      "input_schema": {
-        "type": "array",
-        "description": "Cat pictures to rank by the expressiveness and charm they capture.",
-        "minItems": 2,
-        "items": {
-          "type": "image",
-          "description": "A picture of a cat."
-        }
-      },
-      "output_length": {
-        "$starlark": "len(input)"
-      },
-      "input_split": {
-        "$starlark": "[[item] for item in input]"
-      },
-      "input_merge": {
-        "$starlark": "[item for sublist in input for item in sublist]"
-      },
-      "skip": null,
-      "input": {
-        "$starlark": "input"
-      },
-      "output": {
-        "$starlark": "output"
-      }
-    }
-  ],
-  "input_maps": [
-    {
-      "$starlark": "input"
-    }
-  ],
-  "description": "Ranks cat pictures from best to worst by evaluating visual clarity (sharpness, lighting, noise), subject prominence (whether the cat is the focal point), and expressiveness (whether the image captures personality or emotion). Combines all three dimensions to produce a ranking reflecting both technical quality and genuine photographic appeal."
+  }
 }

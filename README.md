@@ -29,19 +29,19 @@ The function breaks ranking down into three sub-evaluations, each targeting a di
 
 Scores each cat picture individually on technical photographic quality — lighting, sharpness, focus, and freedom from noise, blur, or artifacts. This is the foundational evaluation: an image that is difficult to see cannot rank well regardless of its other qualities.
 
-Sub-function: [{{ .Task0 }}](https://github.com/{{ .Owner }}/{{ .Task0 }})
+Sub-function: [cat-photo-clarity-score](https://github.com/ObjectiveAI-claude-code-1/cat-photo-clarity-score)
 
 ### 2. Subject Prominence
 
 Ranks pictures by how prominently the cat features as the subject. Images where the cat commands the frame and draws the viewer's eye naturally rank above those where the cat is small, peripheral, or lost in a busy scene.
 
-Sub-function: [{{ .Task1 }}](https://github.com/{{ .Owner }}/{{ .Task1 }})
+Sub-function: [rank-cat-prominence](https://github.com/ObjectiveAI-claude-code-1/rank-cat-prominence)
 
 ### 3. Expressiveness and Charm
 
 Ranks pictures by the personality, emotion, and compelling moments they capture. Images that feel alive and magnetic — a kitten's wide-eyed curiosity, a dignified stare, a mid-yawn stretch — rank above those that are technically sound but emotionally flat.
 
-Sub-function: [{{ .Task2 }}](https://github.com/{{ .Owner }}/{{ .Task2 }})
+Sub-function: [rank-cat-charm](https://github.com/ObjectiveAI-claude-code-1/rank-cat-charm)
 
 ## Use Cases
 
