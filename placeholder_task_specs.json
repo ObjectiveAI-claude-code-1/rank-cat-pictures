@@ -1,0 +1,14 @@
+[
+  {
+    "spec": "Score the visual clarity of a single cat picture. Evaluate the technical quality of the image including its lighting, sharpness, focus, and freedom from noise, blur, or visual artifacts. An image where the cat is clearly visible — well-lit, crisp, and easy to see — should receive a high score. An image that is dark, blurry, noisy, or contains distracting artifacts should receive a low score. This evaluation focuses purely on the technical photographic quality, not on the subject matter, composition, or emotional impact.",
+    "token": "6c1f2219-2397-4821-8bb9-e93d8fb7c1b0"
+  },
+  {
+    "spec": "Rank cat pictures by the prominence of the cat as the subject. Evaluate whether the cat is the clear, undeniable focal point of each image. Pictures where the cat commands the frame and draws the viewer's eye immediately and naturally should rank higher than those where the cat is small, peripheral, or lost in a cluttered or busy scene. A cat may appear within a larger environment and still rank well, so long as it remains the unmistakable subject of the image. The key question is whether the image reads as a picture of a cat, or as a picture of something else that happens to contain a cat.",
+    "token": "3ae61610-e3e8-4268-a48f-6dd8b1aacfe2"
+  },
+  {
+    "spec": "Rank cat pictures by the expressiveness and charm they capture. Evaluate whether each image conveys genuine personality, emotion, or a compelling moment that sparks a response in the viewer. Look for images that tell a micro-story or reveal the character of the cat — curiosity, playfulness, dignity, mischief, warmth, or quiet authority. Pictures that feel alive and magnetic should rank above those that are technically sound but emotionally flat or unremarkable. This is the quality that separates a good cat picture from a truly great one.",
+    "token": "0ea98ea7-8ea4-41a6-8103-784ddc29eafc"
+  }
+]
